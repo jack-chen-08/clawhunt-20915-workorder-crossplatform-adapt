@@ -1,0 +1,78 @@
+{
+ "total_mutants": 6,
+ "captured": 6,
+ "mutants": [
+  {
+   "id": "m1_no_negotiation",
+   "failed": 13,
+   "passed": 19,
+   "caught_by": [
+    "G1",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G8",
+    "G9",
+    "G11",
+    "N3",
+    "N4",
+    "X2",
+    "X3",
+    "X4"
+   ]
+  },
+  {
+   "id": "m2_no_omit",
+   "failed": 5,
+   "passed": 27,
+   "caught_by": [
+    "G5",
+    "N3",
+    "N4",
+    "X2",
+    "X3"
+   ]
+  },
+  {
+   "id": "m3_no_clamp",
+   "failed": 6,
+   "passed": 26,
+   "caught_by": [
+    "G6",
+    "N3",
+    "N4",
+    "H2",
+    "X2",
+    "X3"
+   ]
+  },
+  {
+   "id": "m4_etag_shared",
+   "failed": 1,
+   "passed": 31,
+   "caught_by": [
+    "G10"
+   ]
+  },
+  {
+   "id": "m5_layout_fixed",
+   "failed": 2,
+   "passed": 30,
+   "caught_by": [
+    "X2",
+    "X3"
+   ]
+  },
+  {
+   "id": "m6_unknown_fallback",
+   "failed": 3,
+   "passed": 29,
+   "caught_by": [
+    "G4",
+    "N4",
+    "X4"
+   ]
+  }
+ ]
+}

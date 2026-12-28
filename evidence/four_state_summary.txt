@@ -1,0 +1,16 @@
+四态矩阵（每行 = 一次 verify.py 原始运行）
+
+target                         expect       passed failed verdict 
+initial_02_starter             fail         17     15     OK      
+reference_03_reference         pass         32     0      OK      
+empty_submission               fail         0      32     OK      
+mutant_m1_no_negotiation       fail         19     13     OK      
+mutant_m2_no_omit              fail         27     5      OK      
+mutant_m3_no_clamp             fail         26     6      OK      
+mutant_m4_etag_shared          fail         31     1      OK      
+mutant_m5_layout_fixed         fail         30     2      OK      
+mutant_m6_unknown_fallback     fail         29     3      OK      
+variant_alt_1                  pass         32     0      OK      
+variant_alt_2                  pass         32     0      OK      
+
+用例总数 32；初始态 15 条红、空提交 32 条红、参考解 32 条绿、变异体 6/6 被捕获、变体 2/2 满分。

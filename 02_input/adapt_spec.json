@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "default_platform": "desktop",
+  "payload_ratio_max": 0.6,
+  "page_size_default": 20,
+  "max_page_size": 200,
+  "notes_max_len": 280,
+  "statuses": ["open", "in_progress", "resolved", "closed"],
+  "transitions": {
+    "open": ["in_progress", "closed"],
+    "in_progress": ["resolved", "open"],
+    "resolved": ["closed", "in_progress"],
+    "closed": []
+  },
+  "platforms": {
+    "desktop": {
+      "label": "桌面浏览器",
+      "page_size_max": 50,
+      "omit_fields": [],
+      "layout": "desktop-3col",
+      "columns": 3,
+      "drawer": false,
+      "etag_salt": "salt-desktop-v1"
+    },
+    "tablet": {
+      "label": "平板",
+      "page_size_max": 25,
+      "omit_fields": ["audit"],
+      "layout": "tablet-2col",
+      "columns": 2,
+      "drawer": false,
+      "etag_salt": "salt-tablet-v1"
+    },
+    "mobile": {
+      "label": "手机",
+      "page_size_max": 10,
+      "omit_fields": ["audit", "notes", "attachments"],
+      "layout": "mobile-1col",
+      "columns": 1,
+      "drawer": true,
+      "etag_salt": "salt-mobile-v1"
+    }
+  }
+}

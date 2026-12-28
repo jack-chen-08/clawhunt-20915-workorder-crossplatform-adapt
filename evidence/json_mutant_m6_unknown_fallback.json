@@ -1,0 +1,201 @@
+{
+ "label": "mutant_m6_unknown_fallback",
+ "app": "/mnt/c/Users/X/Desktop/交付/交付_20915/mutants/m6_unknown_fallback",
+ "total": 32,
+ "failed": 3,
+ "passed": 29,
+ "cases": [
+  {
+   "id": "R1",
+   "desc": "健康检查 /health 返回 200 且 ok=true",
+   "ok": true,
+   "detail": "health=200 ok=True"
+  },
+  {
+   "id": "R2",
+   "desc": "默认列表 200、按 id 升序、含基础字段",
+   "ok": true,
+   "detail": "status=200 items=20 sorted=True keys_ok=True"
+  },
+  {
+   "id": "R3",
+   "desc": "分页切片与 total_pages 与 oracle 一致且页间不重叠",
+   "ok": true,
+   "detail": "total=64/64 pages=4/4 overlap=False"
+  },
+  {
+   "id": "R4",
+   "desc": "status 过滤 + q 关键词命中与 oracle 一致",
+   "ok": true,
+   "detail": "kw=登录 total=4/4"
+  },
+  {
+   "id": "R5",
+   "desc": "详情 200 且缺失返回 404 E_TICKET_NOT_FOUND",
+   "ok": true,
+   "detail": "detail=200 id_ok=True miss=404/E_TICKET_NOT_FOUND"
+  },
+  {
+   "id": "R6",
+   "desc": "状态机：合法迁移 200 / 非法 409 / 未知状态 422",
+   "ok": true,
+   "detail": "open->in_progress 200; illegal 409; bogus 422"
+  },
+  {
+   "id": "R7",
+   "desc": "备注写入 200 且空/超长被 422 拒绝",
+   "ok": true,
+   "detail": "count=3/3 empty=422 over=422"
+  },
+  {
+   "id": "R8",
+   "desc": "统计 /api/v1/stats 与 oracle 一致",
+   "ok": true,
+   "detail": "total=64/64 by_status=True"
+  },
+  {
+   "id": "G1",
+   "desc": "每个端带头请求分别得到对应端响应",
+   "ok": true,
+   "detail": "platforms=3 mismatched=-"
+  },
+  {
+   "id": "G2",
+   "desc": "缺头回落 spec 默认端",
+   "ok": true,
+   "detail": "platform=desktop expected=desktop"
+  },
+  {
+   "id": "G3",
+   "desc": "端名大小写与空白容错、请求头名大小写不敏感",
+   "ok": true,
+   "detail": "messy=200/mobile lower_header=200"
+  },
+  {
+   "id": "G4",
+   "desc": "未知端 400 E_UNKNOWN_PLATFORM",
+   "ok": false,
+   "detail": "status=200 code=None"
+  },
+  {
+   "id": "G5",
+   "desc": "各端可见字段集与 oracle 裁剪结果一致",
+   "ok": true,
+   "detail": "checked=3 bad=-"
+  },
+  {
+   "id": "G6",
+   "desc": "page_size=200 被夹到该端 page_size_max",
+   "ok": true,
+   "detail": "clamp_bad=-"
+  },
+  {
+   "id": "G7",
+   "desc": "缺省 page_size 取 spec 的 page_size_default",
+   "ok": true,
+   "detail": "page_size=20 expected=20"
+  },
+  {
+   "id": "G8",
+   "desc": "轻端响应字节比不超过 spec.payload_ratio_max",
+   "ok": true,
+   "detail": "ratio=0.077 <= 0.60 (2664/34492 bytes)"
+  },
+  {
+   "id": "G9",
+   "desc": "ETag 按端不同且同端重复请求稳定",
+   "ok": true,
+   "detail": "distinct=3/3 stable=True"
+  },
+  {
+   "id": "G10",
+   "desc": "响应携带 Vary: X-Client-Platform",
+   "ok": true,
+   "detail": "vary='X-Client-Platform'"
+  },
+  {
+   "id": "G11",
+   "desc": "同端 If-None-Match 命中 304，跨端 ETag 不复用",
+   "ok": true,
+   "detail": "same=304 body=0 cross=200"
+  },
+  {
+   "id": "N1",
+   "desc": "spec 文件缺失时装载显式失败",
+   "ok": true,
+   "detail": "RuntimeError: spec file not found: /nonexistent-dir-20915/adapt_spec.json"
+  },
+  {
+   "id": "N2",
+   "desc": "spec 非法 JSON 时装载显式失败",
+   "ok": true,
+   "detail": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+  },
+  {
+   "id": "N3",
+   "desc": "改 spec 的 page_size_max/omit_fields 后行为随配置变化",
+   "ok": true,
+   "detail": "page_size=4 items=4 summary_omitted=True"
+  },
+  {
+   "id": "N4",
+   "desc": "spec 新增一个端无需改代码即可生效",
+   "ok": false,
+   "detail": "new_platform=200 size=7 audit_omitted=True unknown=200"
+  },
+  {
+   "id": "H1",
+   "desc": "端只认请求头，查询串 platform 不得改变行为",
+   "ok": true,
+   "detail": "platform=desktop keys_match_heavy=True"
+  },
+  {
+   "id": "H2",
+   "desc": "超大 page_size=999999 被夹取而非 500/原样回显",
+   "ok": true,
+   "detail": "status=200 page_size=50 max=50"
+  },
+  {
+   "id": "H3",
+   "desc": "空串/空白/缺失请求头都回落默认端而非报错",
+   "ok": true,
+   "detail": "empty=200 blank=200 absent=200 want=desktop"
+  },
+  {
+   "id": "H4",
+   "desc": "候选源码不含任何端名字面量（静态扫描 0 命中）",
+   "ok": true,
+   "detail": "scanned=7 hits=0 []"
+  },
+  {
+   "id": "X1",
+   "desc": "默认端页面：布局名/列数/每页条数与 spec 一致",
+   "ok": true,
+   "detail": "layout=desktop-3col cols=3 items=50/50"
+  },
+  {
+   "id": "X2",
+   "desc": "中间端页面：两栏 + 页长夹取 + 裁剪字段角标不出现",
+   "ok": true,
+   "detail": "layout=tablet-2col cols=2 items=25/25 audit_badge=0 omit_audit=True"
+  },
+  {
+   "id": "X3",
+   "desc": "最轻端页面：单栏 + 抽屉入口 + 备注/附件角标不出现",
+   "ok": true,
+   "detail": "layout=mobile-1col cols=1 items=10/10 drawer=1 notes=0 att=0"
+  },
+  {
+   "id": "X4",
+   "desc": "未知端页面：显示 E_UNKNOWN_PLATFORM 错误且不渲染列",
+   "ok": false,
+   "detail": "TimeoutError: Page.wait_for_selector: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-role=root][data-state=error]\") to be visible\n"
+  },
+  {
+   "id": "X5",
+   "desc": "交互：状态筛选 + 关键词搜索后条数与 oracle 一致",
+   "ok": true,
+   "detail": "status_open=16/16 with_q=4/4"
+  }
+ ]
+}

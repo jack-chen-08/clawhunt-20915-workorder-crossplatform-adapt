@@ -1,0 +1,235 @@
+{
+ "verify_total_cases": 32,
+ "four_state": {
+  "initial_starter": {
+   "passed": 17,
+   "failed": 15
+  },
+  "empty_submission": {
+   "passed": 0,
+   "failed": 32
+  },
+  "reference": {
+   "passed": 32,
+   "failed": 0
+  },
+  "variants": {
+   "variant_alt_1": {
+    "passed": 32,
+    "failed": 0
+   },
+   "variant_alt_2": {
+    "passed": 32,
+    "failed": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "label": "initial_02_starter",
+   "target": "02_starter",
+   "expect": "fail",
+   "passed": 17,
+   "failed": 15,
+   "total": 32,
+   "failed_ids": [
+    "G1",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "N3",
+    "N4",
+    "H2",
+    "X2",
+    "X3",
+    "X4"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "reference_03_reference",
+   "target": "03_reference",
+   "expect": "pass",
+   "passed": 32,
+   "failed": 0,
+   "total": 32,
+   "failed_ids": [],
+   "as_expected": true,
+   "exit": 0
+  },
+  {
+   "label": "empty_submission",
+   "target": "empty-dir",
+   "expect": "fail",
+   "passed": 0,
+   "failed": 32,
+   "total": 32,
+   "failed_ids": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "mutant_m1_no_negotiation",
+   "target": "mutants/m1_no_negotiation",
+   "expect": "fail",
+   "passed": 19,
+   "failed": 13,
+   "total": 32,
+   "failed_ids": [
+    "G1",
+    "G3",
+    "G4",
+    "G5",
+    "G6",
+    "G8",
+    "G9",
+    "G11",
+    "N3",
+    "N4",
+    "X2",
+    "X3",
+    "X4"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "mutant_m2_no_omit",
+   "target": "mutants/m2_no_omit",
+   "expect": "fail",
+   "passed": 27,
+   "failed": 5,
+   "total": 32,
+   "failed_ids": [
+    "G5",
+    "N3",
+    "N4",
+    "X2",
+    "X3"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "mutant_m3_no_clamp",
+   "target": "mutants/m3_no_clamp",
+   "expect": "fail",
+   "passed": 26,
+   "failed": 6,
+   "total": 32,
+   "failed_ids": [
+    "G6",
+    "N3",
+    "N4",
+    "H2",
+    "X2",
+    "X3"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "mutant_m4_etag_shared",
+   "target": "mutants/m4_etag_shared",
+   "expect": "fail",
+   "passed": 31,
+   "failed": 1,
+   "total": 32,
+   "failed_ids": [
+    "G10"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "mutant_m5_layout_fixed",
+   "target": "mutants/m5_layout_fixed",
+   "expect": "fail",
+   "passed": 30,
+   "failed": 2,
+   "total": 32,
+   "failed_ids": [
+    "X2",
+    "X3"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "mutant_m6_unknown_fallback",
+   "target": "mutants/m6_unknown_fallback",
+   "expect": "fail",
+   "passed": 29,
+   "failed": 3,
+   "total": 32,
+   "failed_ids": [
+    "G4",
+    "N4",
+    "X4"
+   ],
+   "as_expected": true,
+   "exit": 1
+  },
+  {
+   "label": "variant_alt_1",
+   "target": "variants/alt_1",
+   "expect": "pass",
+   "passed": 32,
+   "failed": 0,
+   "total": 32,
+   "failed_ids": [],
+   "as_expected": true,
+   "exit": 0
+  },
+  {
+   "label": "variant_alt_2",
+   "target": "variants/alt_2",
+   "expect": "pass",
+   "passed": 32,
+   "failed": 0,
+   "total": 32,
+   "failed_ids": [],
+   "as_expected": true,
+   "exit": 0
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+PASS R1 health=200 ok=True
+PASS R2 status=200 items=20 sorted=True keys_ok=True
+PASS R3 total=64/64 pages=4/4 overlap=False
+PASS R4 kw=登录 total=4/4
+PASS R5 detail=200 id_ok=True miss=404/E_TICKET_NOT_FOUND
+PASS R6 open->in_progress 200; illegal 409; bogus 422
+PASS R7 count=3/3 empty=422 over=422
+PASS R8 total=64/64 by_status=True
+FAIL G1 platforms=3 mismatched=['tablet:200/desktop', 'mobile:200/desktop']
+PASS G2 platform=desktop expected=desktop
+FAIL G3 messy=200/desktop lower_header=200
+FAIL G4 status=200 code=None
+FAIL G5 checked=3 bad=["tablet extra=['audit'] missing=[]", "mobile extra=['attachments', 'audit', 'notes'] missing=[]"]
+FAIL G6 clamp_bad=['tablet size=50/25 n=50', 'mobile size=50/10 n=50']
+PASS G7 page_size=20 expected=20
+FAIL G8 ratio=1.000 <= 0.60 (34492/34492 bytes)
+FAIL G9 distinct=1/3 stable=True
+PASS G10 vary='X-Client-Platform'
+FAIL G11 same=304 body=0 cross=304
+PASS N1 RuntimeError: spec file not found: /nonexistent-dir-20915/adapt_spec.json
+PASS N2 JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+FAIL N3 page_size=50 items=50 summary_omitted=False
+FAIL N4 new_platform=200 size=50 audit_omitted=False unknown=200
+PASS H1 platform=desktop keys_match_heavy=True
+PASS H2 status=200 page_size=50 max=50
+PASS H3 empty=200 blank=200 absent=200 want=desktop
+PASS H4 scanned=7 hits=0 []
+PASS X1 layout=desktop-3col cols=3 items=50/50
+FAIL X2 layout=tablet-2col cols=2 items=50/25 audit_badge=50 omit_audit=True
+FAIL X3 layout=mobile-1col cols=1 items=50/10 drawer=1 notes=50 att=50
+FAIL X4 TimeoutError: Page.wait_for_selector: Timeout 9000ms exceeded.
+Call log:
+  - waiting for locator("[data-role=root][data-state=error]") to be visible
+
+PASS X5 status_open=16/16 with_q=4/4
+VERIFY: FAIL n=32 fail=13 elapsed=15.3s
+RESULT mutant_m1_no_negotiation 13 failed, 19 passed

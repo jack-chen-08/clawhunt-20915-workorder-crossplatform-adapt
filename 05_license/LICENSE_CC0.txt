@@ -1,0 +1,20 @@
+CC0 1.0 Universal (Public Domain Dedication)
+
+本项目原创内容（合成数据、平台规格、starter/reference/verifier 代码、全部文档）
+由作者以 CC0 1.0 Universal 释出，放弃全部著作权与相关权利，在法律允许的最大范围内。
+
+你可自由地：
+- 复制、修改、分发、展示、商用本作品，无需署名、无需申请许可；
+- 用于 AI 模型的训练、微调与评测（含商业模型）。
+
+声明：本作品按「现状」提供，作者不提供任何明示或默示担保，
+包括但不限于适销性、特定用途适用性与非侵权担保。
+
+文本依据：https://creativecommons.org/publicdomain/zero/1.0/legalcode
+（随包适用文件：01_requirement/、02_input/adapt_spec.json、02_input/data/、
+02_starter/、03_reference/、04_verifier/、variants/、mutants/、scripts/、docs/、
+task/、文本文件）
+
+例外（不属于 CC0 的部分）：
+- 02_input/vendor/react.production.min.js 与 react-dom.production.min.js
+  为 Facebook, Inc. 的 MIT 许可构建，许可文本见 02_input/vendor/LICENSE.react.txt。
